@@ -1,5 +1,10 @@
 ## Hi there 👋
 
+为什么没有并入main
+
+主要在通过GPT来学习前端相关知识。
+2025年11月11日，配置Home-PC环境
+
 <!--
 **Yara-Feng/Yara-Feng** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
