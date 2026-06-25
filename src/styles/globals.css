@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* === Design Tokens — 1:1 mapping from v1.1 UI_Design.md === */
+    --color-heading:    #111111;
+    --color-body:       #555555;
+    --color-muted:      #888888;
+    --color-border:     #EEEEEE;
+    --color-bg:         #FFFFFF;
+
+    --color-accent:     #4F8CFF;
+    --color-accent-ai:  #CFF7E8;
+    --color-accent-aux: #B58AF3;
+
+    --font-cn:  "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    --font-en:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    --max-width: 1280px;
+    --nav-height: 80px;
+    --radius-card: 24px;
+    --radius-full: 999px;
+    --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.08);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-cn);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--color-body);
+    background: var(--color-bg);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-en);
+    color: var(--color-heading);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+}
+
+@layer components {
+  /* Section title — 36px per v1.1 spec */
+  .section-title {
+    @apply text-[36px] font-bold text-center mb-14 tracking-[-0.03em];
+    font-family: var(--font-en);
+  }
+
+  /* Glass navbar background */
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+}
