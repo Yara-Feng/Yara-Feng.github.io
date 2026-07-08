@@ -12,7 +12,8 @@ const careerCollection = defineCollection({
     order: s.number(),
     summary: s.string(),
     tags: s.array(s.string()),
-    highlights: s.array(s.string()),
+    responsibilities: s.array(s.string()).default([]),
+    achievements: s.array(s.string()).default([]),
     note: s.string().optional(),
   }),
 })
@@ -34,22 +35,6 @@ const projectsCollection = defineCollection({
   }),
 })
 
-const aiLabCollection = defineCollection({
-  name: 'AILab',
-  pattern: 'ai-lab/**/*.mdx',
-  schema: s.object({
-    slug: s.string(),
-    title: s.string(),
-    badge: s.string(),
-    badgeColor: s.string().default('blue'),
-    summary: s.string(),
-    features: s.array(s.string()),
-    techStack: s.array(s.string()),
-    result: s.string(),
-    order: s.number(),
-  }),
-})
-
 const blogCollection = defineCollection({
   name: 'Blog',
   pattern: 'blog/**/*.mdx',
@@ -64,5 +49,5 @@ const blogCollection = defineCollection({
 })
 
 export default defineConfig({
-  collections: [careerCollection, projectsCollection, aiLabCollection, blogCollection],
+  collections: [careerCollection, projectsCollection, blogCollection],
 })

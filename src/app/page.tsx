@@ -3,7 +3,6 @@ import { Hero } from '@/components/home/hero'
 import { Stats } from '@/components/home/stats'
 import { About } from '@/components/home/about'
 import { SkillsMatrix } from '@/components/home/skills-matrix'
-import { Roadmap } from '@/components/home/roadmap'
 import { Contact } from '@/components/home/contact'
 
 export const metadata: Metadata = {
@@ -19,8 +18,6 @@ export default function HomePage() {
       <About />
       <div className="section-divider" />
       <SkillsMatrix />
-      <div className="section-divider" />
-      <Roadmap />
       <div className="section-divider" />
       <Contact />
     </>

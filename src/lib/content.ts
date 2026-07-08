@@ -4,8 +4,7 @@
 
 import careersData from '../../.velite/0.json'
 import projectsData from '../../.velite/1.json'
-import aiLabData from '../../.velite/2.json'
-import blogsData from '../../.velite/3.json'
+import blogsData from '../../.velite/2.json'
 
 // ── Types (matching velite.config.ts schemas) ──
 
@@ -18,7 +17,8 @@ export interface Career {
   order: number
   summary: string
   tags: string[]
-  highlights: string[]
+  responsibilities: string[]
+  achievements: string[]
   note?: string
 }
 
@@ -35,18 +35,6 @@ export interface Project {
   results: string[]
 }
 
-export interface AILabProject {
-  slug: string
-  title: string
-  badge: string
-  badgeColor: string
-  summary: string
-  features: string[]
-  techStack: string[]
-  result: string
-  order: number
-}
-
 export interface BlogPost {
   slug: string
   title: string
@@ -60,5 +48,4 @@ export interface BlogPost {
 
 export const careers: Career[] = careersData as Career[]
 export const projects: Project[] = projectsData as Project[]
-export const aiLabProjects: AILabProject[] = aiLabData as AILabProject[]
 export const blogs: BlogPost[] = blogsData as BlogPost[]

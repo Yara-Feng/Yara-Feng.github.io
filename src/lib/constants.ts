@@ -14,7 +14,6 @@ export const NAV_LINKS = [
   { href: '/', label: '个人简介' },
   { href: '/career', label: '职业经历' },
   { href: '/projects', label: '项目作品' },
-  { href: '/ai-lab', label: 'AI Lab' },
   { href: '/blog', label: '学习记录' },
 ] as const
 

@@ -70,22 +70,45 @@ export default function CareerDetailPage({ params }: Props) {
             ))}
           </div>
 
-          {/* Highlights */}
-          {career.highlights.length > 0 && (
+          {/* 工作职责 */}
+          {career.responsibilities.length > 0 && (
             <section className="mb-10">
               <h2 className="text-[20px] font-bold text-heading mb-5 flex items-center gap-2">
                 <span className="w-1 h-5 rounded-full bg-accent inline-block" />
-                核心成果
+                工作职责
               </h2>
               <div className="bg-white rounded-card border border-color-border/60 p-7">
                 <ul className="space-y-3">
-                  {career.highlights.map((h) => (
+                  {career.responsibilities.map((r) => (
                     <li
-                      key={h}
+                      key={r}
                       className="flex items-start gap-3 text-[15px] text-body leading-[1.7]"
                     >
                       <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-accent/60 mt-[10px]" />
-                      {h}
+                      {r}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
+
+          {/* 核心成就 */}
+          {career.achievements.length > 0 && (
+            <section className="mb-10">
+              <h2 className="text-[20px] font-bold text-heading mb-5 flex items-center gap-2">
+                <span className="w-1 h-5 rounded-full bg-[#2DA87A] inline-block" />
+                核心成就
+              </h2>
+              <div className="bg-white rounded-card border border-color-border/60 p-7">
+                <ul className="space-y-3">
+                  {career.achievements.map((a) => (
+                    <li
+                      key={a}
+                      className="flex items-start gap-3 text-[15px] text-body leading-[1.7]"
+                    >
+                      <span className="flex-shrink-0 text-[#2DA87A] font-bold mt-0.5">✓</span>
+                      {a}
                     </li>
                   ))}
                 </ul>

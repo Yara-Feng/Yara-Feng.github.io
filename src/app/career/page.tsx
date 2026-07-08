@@ -70,20 +70,55 @@ export default function CareerPage() {
                     </p>
                   )}
 
-                  {/* Highlights */}
-                  {career.highlights.length > 0 && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5">
-                      {career.highlights.map((h: string) => (
-                        <div
-                          key={h}
-                          className="flex items-start gap-2.5 text-[13px] text-body"
-                        >
-                          <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-accent/60 mt-[7px]" />
-                          <span className="leading-[1.6]">{h}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                  {/* Responsibilities & Achievements */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                    {career.responsibilities.length > 0 && (
+                      <div>
+                        <h4 className="text-[12px] font-semibold text-muted uppercase tracking-[0.08em] mb-3">
+                          工作职责
+                        </h4>
+                        <ul className="space-y-1.5">
+                          {career.responsibilities.slice(0, 3).map((r: string) => (
+                            <li
+                              key={r}
+                              className="flex items-start gap-2.5 text-[13px] text-body"
+                            >
+                              <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-accent/50 mt-[7px]" />
+                              <span className="leading-[1.6]">{r}</span>
+                            </li>
+                          ))}
+                          {career.responsibilities.length > 3 && (
+                            <li className="text-[12px] text-muted pl-5">
+                              +{career.responsibilities.length - 3} 项
+                            </li>
+                          )}
+                        </ul>
+                      </div>
+                    )}
+                    {career.achievements.length > 0 && (
+                      <div>
+                        <h4 className="text-[12px] font-semibold text-muted uppercase tracking-[0.08em] mb-3">
+                          核心成就
+                        </h4>
+                        <ul className="space-y-1.5">
+                          {career.achievements.slice(0, 3).map((a: string) => (
+                            <li
+                              key={a}
+                              className="flex items-start gap-2.5 text-[13px] text-body"
+                            >
+                              <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#2DA87A]/60 mt-[7px]" />
+                              <span className="leading-[1.6]">{a}</span>
+                            </li>
+                          ))}
+                          {career.achievements.length > 3 && (
+                            <li className="text-[12px] text-muted pl-5">
+                              +{career.achievements.length - 3} 项
+                            </li>
+                          )}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
 
                   {/* Note */}
                   {career.note && (
