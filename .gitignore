@@ -1,23 +1,40 @@
 # dependencies
-node_modules/
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
-# Next.js build output
-.next/
-out/
+# testing
+/coverage
 
-# Velite generated files
-.velite/
+# next.js
+/.next/
+/out/
 
-# environment variables
-.env*.local
+# production
+/build
 
-# OS files
+# misc
 .DS_Store
-Thumbs.db
-
-# IDE
-.vscode/
-.idea/
+*.pem
 
 # debug
 npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files
+.env*.local
+.env
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

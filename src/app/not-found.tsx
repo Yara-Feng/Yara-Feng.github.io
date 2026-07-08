@@ -1,19 +1,22 @@
 import Link from 'next/link'
-import { Container } from '@/components/layout/container'
 
 export default function NotFound() {
   return (
-    <section className="pt-[calc(80px+120px)] pb-32 min-h-screen text-center">
-      <Container>
-        <h1 className="text-[72px] font-bold text-heading mb-4">404</h1>
-        <p className="text-lg text-muted mb-8">页面不存在</p>
+    <div className="min-h-screen flex items-center justify-center bg-white">
+      <div className="text-center px-4">
+        <h1 className="text-[72px] font-bold text-heading tracking-[-0.03em] mb-2">
+          404
+        </h1>
+        <p className="text-[18px] text-muted mb-8">
+          页面未找到
+        </p>
         <Link
           href="/"
-          className="inline-flex items-center justify-center h-12 px-8 text-[15px] font-semibold font-en rounded-full bg-heading text-white transition-all duration-250 hover:bg-[#333]"
+          className="inline-flex items-center justify-center rounded-full px-8 py-3 text-[15px] font-medium bg-heading text-white hover:bg-heading/85 transition-all duration-200"
         >
           返回首页
         </Link>
-      </Container>
-    </section>
+      </div>
+    </div>
   )
 }
