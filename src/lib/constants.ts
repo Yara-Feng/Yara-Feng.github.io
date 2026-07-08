@@ -11,13 +11,11 @@ export const SITE = {
 } as const
 
 export const NAV_LINKS = [
-  { href: '/#about', label: '关于我' },
+  { href: '/', label: '个人简介' },
   { href: '/career', label: '职业经历' },
-  { href: '/#skills', label: '技术能力' },
   { href: '/projects', label: '项目作品' },
   { href: '/ai-lab', label: 'AI Lab' },
   { href: '/blog', label: '学习记录' },
-  { href: '/#contact', label: '联系我' },
 ] as const
 
 export const STATS = [

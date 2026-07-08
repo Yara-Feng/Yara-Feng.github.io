@@ -21,10 +21,7 @@ export function Navbar() {
   }, [])
 
   function isActive(href: string): boolean {
-    if (href.startsWith('/#')) {
-      // Hash links are only active on home page
-      return pathname === '/'
-    }
+    if (href === '/') return pathname === '/'
     return pathname.startsWith(href)
   }
 

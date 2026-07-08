@@ -9,96 +9,104 @@ export const metadata: Metadata = {
   title: '职业经历 — Yara',
 }
 
+function formatPeriod(startDate: string, endDate?: string): string {
+  if (!endDate) return `${startDate} — 至今`
+  return `${startDate} — ${endDate}`
+}
+
 export default function CareerPage() {
+  const sorted = [...careers].sort((a, b) => a.order - b.order)
+
   return (
-    <section className="pt-[calc(80px+80px)] pb-32">
+    <section className="pt-[calc(80px+80px)] pb-32 min-h-screen">
       <Container>
         <Reveal>
           <SectionTitle>职业经历</SectionTitle>
+          <p className="text-center text-[15px] text-muted -mt-10 mb-14 max-w-[520px] mx-auto">
+            从安全服务到 SOC 运营，逐步积累安全领域的深度与广度
+          </p>
         </Reveal>
 
-        <div className="relative max-w-[800px] mx-auto pl-10">
+        <div className="relative max-w-[800px] mx-auto pl-12">
           {/* Timeline line */}
-          <div className="absolute left-[11px] top-2 bottom-2 w-0.5 bg-color-border" />
+          <div className="absolute left-[15px] top-3 bottom-3 w-px bg-gradient-to-b from-accent/40 via-color-border to-color-border" />
 
-          {careers
-            .sort((a, b) => a.order - b.order)
-            .map((career) => (
-              <Reveal key={career.slug}>
-                <div className="relative mb-10">
-                  {/* Timeline dot */}
-                  <div className="absolute left-[-40px] top-7 w-6 h-6 rounded-full bg-bg border-2 border-accent flex items-center justify-center z-[2]">
-                    <div className="w-2 h-2 rounded-full bg-accent" />
-                  </div>
+          {sorted.map((career, index) => (
+            <Reveal key={career.slug}>
+              <div className="relative mb-8">
+                {/* Timeline dot */}
+                <div
+                  className={`absolute left-[-48px] top-6 w-[13px] h-[13px] rounded-full border-2 z-[2] transition-colors duration-300 ${
+                    index === 0
+                      ? 'border-accent bg-accent shadow-[0_0_0_4px_rgba(79,140,255,0.15)]'
+                      : 'border-color-border bg-white'
+                  }`}
+                />
 
-                  {/* Career card */}
-                  <Link
-                    href={`/career/${career.slug}`}
-                    className="block bg-bg rounded-card shadow-card p-8 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover"
-                  >
-                    {/* Header */}
-                    <div className="flex items-center gap-4 mb-6 flex-wrap">
-                      <h3 className="text-[22px] font-bold">{career.company}</h3>
-                      <span className="text-[15px] font-medium text-accent bg-accent/10 px-[14px] py-1 rounded-full">
+                {/* Career card */}
+                <Link
+                  href={`/career/${career.slug}`}
+                  className="group block bg-white rounded-card shadow-card border border-color-border/60 p-7 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover hover:border-accent/20"
+                >
+                  {/* Header row */}
+                  <div className="flex items-start justify-between gap-4 mb-5 flex-wrap">
+                    <div className="flex items-center gap-3 flex-wrap">
+                      <h3 className="text-[20px] font-bold text-heading group-hover:text-accent transition-colors duration-200">
+                        {career.company}
+                      </h3>
+                      <span className="text-[13px] font-medium text-accent bg-accent/[0.07] px-3 py-1 rounded-full">
                         {career.role}
                       </span>
-                      {career.order === careers.length && (
-                        <span className="text-xs font-semibold text-accent-aux bg-accent-aux/10 px-3 py-1 rounded-full ml-auto">
-                          职业生涯起点
-                        </span>
-                      )}
                     </div>
+                    <span className="text-[13px] text-muted font-medium whitespace-nowrap">
+                      {formatPeriod(career.startDate, career.endDate)}
+                    </span>
+                  </div>
 
-                    {/* Body: highlights as two columns */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-7 mb-5">
-                      <div>
-                        <h4 className="text-[13px] font-semibold text-muted uppercase tracking-[0.08em] mb-3">
-                          主要职责
-                        </h4>
-                        <ul className="space-y-1">
-                          {career.highlights.slice(0, Math.ceil(career.highlights.length / 2)).map((h: string) => (
-                            <li key={h} className="text-sm text-body pl-4 relative before:content-[''] before:absolute before:left-0 before:top-3 before:w-1.5 before:h-1.5 before:rounded-full before:bg-color-border">
-                              {h}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 className="text-[13px] font-semibold text-muted uppercase tracking-[0.08em] mb-3">
-                          核心成果
-                        </h4>
-                        <ul className="space-y-1">
-                          {career.highlights.slice(Math.ceil(career.highlights.length / 2)).map((h: string) => (
-                            <li key={h} className="text-sm text-body pl-4 relative before:content-[''] before:absolute before:left-0 before:top-3 before:w-1.5 before:h-1.5 before:rounded-full before:bg-color-border">
-                              {h}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
+                  {/* Summary */}
+                  {career.summary && (
+                    <p className="text-sm text-muted mb-5 leading-[1.7]">
+                      {career.summary}
+                    </p>
+                  )}
 
-                    {/* Note */}
-                    {career.note && (
-                      <p className="text-sm text-muted italic leading-[1.6]">
-                        {career.note}
-                      </p>
-                    )}
-
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-2 pt-5 mt-5 border-t border-color-border">
-                      {career.tags.map((tag: string) => (
-                        <span
-                          key={tag}
-                          className="inline-block text-xs font-medium text-muted bg-[#F5F5F5] px-3 py-1 rounded-full transition-colors duration-200 hover:bg-[#E8E8E8] hover:text-heading"
+                  {/* Highlights */}
+                  {career.highlights.length > 0 && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5">
+                      {career.highlights.map((h: string) => (
+                        <div
+                          key={h}
+                          className="flex items-start gap-2.5 text-[13px] text-body"
                         >
-                          {tag}
-                        </span>
+                          <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-accent/60 mt-[7px]" />
+                          <span className="leading-[1.6]">{h}</span>
+                        </div>
                       ))}
                     </div>
-                  </Link>
-                </div>
-              </Reveal>
-            ))}
+                  )}
+
+                  {/* Note */}
+                  {career.note && (
+                    <p className="text-[13px] text-muted italic leading-[1.6] mb-4 pl-4 border-l-2 border-color-border">
+                      {career.note}
+                    </p>
+                  )}
+
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-color-border">
+                    {career.tags.map((tag: string) => (
+                      <span
+                        key={tag}
+                        className="inline-block text-[12px] font-medium text-muted bg-[#F5F5F5] px-2.5 py-1 rounded-full transition-colors duration-200 hover:bg-[#E8E8E8] hover:text-heading"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </Link>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </Container>
     </section>
