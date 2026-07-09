@@ -114,10 +114,6 @@ const SKILLS = [
     items: ['Python', 'Git', 'Linux', 'Shell', 'API 调用'],
   },
   {
-    title: 'AI & Automation',
-    items: ['AI Agent', '自动化工作流', 'Prompt Engineering', 'Ollama', 'DeepSeek'],
-  },
-  {
     title: 'Management',
     items: ['项目管理', '团队协作', '客户沟通', '需求分析', '流程建设'],
   },
@@ -150,12 +146,13 @@ export default function HomePage() {
           <p className="text-[17px] text-[#555] leading-relaxed max-w-[560px] mb-10">
             从一线安全服务到安全运营管理，正在探索 AI 如何改变网络安全行业。希望通过技术解决真实问题，而不仅仅是掌握技术本身。
           </p>
-          <div className="flex gap-4 mb-20">
+          <div className="flex gap-4 mb-10">
             <a
-              href="#projects"
+              href="/冯子洋-2026.pdf"
+              download
               className="inline-flex items-center justify-center rounded-full px-8 py-3 text-[15px] font-medium bg-[#111] text-white hover:bg-[#111]/85 transition-colors"
             >
-              查看我的工作
+              下载简历
             </a>
             <a
               href="#contact"
@@ -165,23 +162,6 @@ export default function HomePage() {
             </a>
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pb-20">
-            {[
-              ['5', '年+', '网络安全经验'],
-              ['4', '+', '岗位经历'],
-              ['20', '+', '项目交付'],
-              ['3', '+', 'AI 项目实践'],
-            ].map(([num, plus, label]) => (
-              <div key={label} className="text-center p-6 rounded-[24px] bg-[#FAFAFA]">
-                <div className="text-[40px] md:text-[48px] font-bold text-[#111] leading-none mb-1">
-                  {num}
-                  <span className="text-[#4F8CFF]">{plus}</span>
-                </div>
-                <div className="text-[14px] text-[#888]">{label}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -209,27 +189,30 @@ export default function HomePage() {
       {/* ========== Career ========== */}
       <section id="career" className="py-24 bg-white">
         <div className="mx-auto max-w-[1280px] px-4 md:px-6 lg:px-10">
-          <h2 className="text-[32px] font-semibold tracking-[-0.02em] text-[#111] mb-12">职业经历</h2>
-          <div className="max-w-[800px] space-y-6">
+          <h2 className="text-[32px] font-semibold tracking-[-0.02em] text-[#111] mb-12 text-center">职业经历</h2>
+          <div className="relative max-w-[800px] mx-auto">
+            {/* Timeline vertical line */}
+            <div className="absolute left-4 md:left-8 top-0 bottom-0 w-px bg-[#eee]" />
             {CAREER.map((job, i) => (
-              <div
-                key={i}
-                className="rounded-[24px] bg-white p-8 shadow-[0_10px_40px_rgba(0,0,0,.08)] hover:-translate-y-1 hover:shadow-[0_16px_48px_rgba(0,0,0,.12)] transition-all duration-300"
-              >
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
-                  <h3 className="text-[20px] font-semibold text-[#111]">{job.company}</h3>
-                  <span className="text-[14px] text-[#888] whitespace-nowrap">{job.period}</span>
+              <div key={i} className="relative pl-12 md:pl-20 pb-8 last:pb-0">
+                {/* Timeline dot */}
+                <div className="absolute left-[12px] md:left-[27px] top-[10px] w-[9px] h-[9px] rounded-full bg-[#4F8CFF] ring-4 ring-white z-10" />
+                <div className="rounded-[24px] bg-white p-8 shadow-[0_10px_40px_rgba(0,0,0,.08)] hover:-translate-y-1 hover:shadow-[0_16px_48px_rgba(0,0,0,.12)] transition-all duration-300">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
+                    <h3 className="text-[20px] font-semibold text-[#111]">{job.company}</h3>
+                    <span className="text-[14px] text-[#888] whitespace-nowrap">{job.period}</span>
+                  </div>
+                  <p className="text-[15px] font-medium text-[#4F8CFF] mb-3">{job.role}</p>
+                  <p className="text-[15px] text-[#555] leading-relaxed mb-3">{job.summary}</p>
+                  <ul className="space-y-1.5">
+                    {job.points.map((p, j) => (
+                      <li key={j} className="text-[15px] text-[#555] leading-relaxed flex items-start gap-2">
+                        <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[#4F8CFF]/50 shrink-0" />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <p className="text-[15px] font-medium text-[#4F8CFF] mb-3">{job.role}</p>
-                <p className="text-[15px] text-[#555] leading-relaxed mb-3">{job.summary}</p>
-                <ul className="space-y-1.5">
-                  {job.points.map((p, j) => (
-                    <li key={j} className="text-[15px] text-[#555] leading-relaxed flex items-start gap-2">
-                      <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[#4F8CFF]/50 shrink-0" />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
               </div>
             ))}
           </div>
@@ -323,7 +306,7 @@ export default function HomePage() {
           <div className="max-w-[720px]">
             <p className="text-[16px] text-[#555] mb-4">欢迎交流以下方向：</p>
             <div className="flex flex-wrap gap-2 mb-12">
-              {['网络安全', 'AI Agent', '自动化工作流', '职业成长', '技术学习'].map((tag) => (
+              {['网络安全',  '自动化工作流', '技术学习'].map((tag) => (
                 <span
                   key={tag}
                   className="inline-flex px-4 py-2 rounded-full text-[14px] font-medium bg-white border border-[#eee] text-[#555] hover:border-[#4F8CFF]/30 hover:text-[#4F8CFF] transition-all duration-200"
@@ -334,7 +317,7 @@ export default function HomePage() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <a
-                href="mailto:your@email.com"
+                href="mailto:879670350@qq.com"
                 className="group rounded-[24px] bg-white p-8 shadow-[0_10px_40px_rgba(0,0,0,.08)] hover:-translate-y-1 hover:shadow-[0_16px_48px_rgba(0,0,0,.12)] transition-all duration-300 flex items-center gap-4"
               >
                 <div className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 bg-gray-100 text-[#111] group-hover:bg-[#111] group-hover:text-white transition-all duration-300">
@@ -342,7 +325,7 @@ export default function HomePage() {
                 </div>
                 <div className="min-w-0">
                   <p className="text-[13px] font-medium text-[#888] uppercase tracking-wider mb-0.5">邮箱</p>
-                  <p className="text-[16px] font-medium text-[#111] truncate">your@email.com</p>
+                  <p className="text-[16px] font-medium text-[#111] truncate">879670350@qq.com</p>
                 </div>
               </a>
               <a

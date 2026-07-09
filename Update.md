@@ -18,3 +18,10 @@ Yara-Feng.github.io/
 🃏 卡片：border-radius: 24px，box-shadow: 0 10px 40px rgba(0,0,0,.08)
 ✨ 动效：仅淡入 + 上移（fadeInUp），无花哨动画
 📱 响应式：适配桌面 / 平板 / 手机
+
+todo:
+v1.2
+
+1. "查看我的工作"按钮修改为"下载简历"并附上我的简历PDF下载链接
+2. 删除"Stats"卡片,直接衔接"About"
+3. 职业经历模块的卡片统一居中,并以简单时间轴方式排序.
